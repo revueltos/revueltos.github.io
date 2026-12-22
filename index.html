@@ -17,7 +17,7 @@ button{font:inherit;font-size:18px;font-weight:700;padding:14px 28px;border:0;bo
 (async () => {
   try {
     const url = (await (await fetch('/enlace.txt?' + Date.now(), { cache: 'no-store' })).text()).trim();
-    if (!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(url)) throw 0;
+    if (!/^https:\/\/[a-z0-9-]+\.(trycloudflare\.com|martinranea\.workers\.dev)$/.test(url)) throw 0;
     await fetch(url + '/', { mode: 'no-cors', cache: 'no-store', signal: AbortSignal.timeout(10000) });
     location.replace(url + (location.pathname.startsWith('/tele') ? '/tele' : '/') + location.search + location.hash);
   } catch {
